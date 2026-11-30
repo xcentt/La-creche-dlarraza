@@ -1,8 +1,8 @@
 @extends('layouts.app')
 
-@php($isRegister = request()->routeIs('register'))
+@php($isAccessRequest = request()->routeIs('access.request'))
 
-@section('title', $isRegister ? "Crear cuenta — La Crèche D'Ilarraza" : "Iniciar sesión — La Crèche D'Ilarraza")
+@section('title', $isAccessRequest ? "Solicitar ingreso — La Crèche D'Ilarraza" : "Iniciar sesión — La Crèche D'Ilarraza")
 
 @section('content')
     <main class="flex min-h-screen items-center justify-center bg-[#f0eff7] p-4 sm:p-8">
@@ -20,7 +20,7 @@
 
                 <div class="relative z-10 flex flex-col gap-5 py-10 lg:py-0">
                     <p class="text-sm font-medium text-[#41465f]">
-                        {{ $isRegister ? 'Tu próxima aventura empieza aquí' : 'Qué bueno tenerte de vuelta' }}
+                        {{ $isAccessRequest ? 'Tu próxima aventura empieza aquí' : 'Qué bueno tenerte de vuelta' }}
                     </p>
                     <h1 id="academy-title" class="academy-title-fill font-display text-4xl font-semibold leading-[1.12] tracking-[-0.08em] sm:text-5xl xl:text-[3.6rem]" style="--academy-title-image: url('{{ asset('images/reflexlavalamp.gif') }}'); background-image: var(--academy-title-image, linear-gradient(135deg, #d9f36a, #f6b9a2, #ffffff)); background-position: center; background-size: cover; background-clip: text; -webkit-background-clip: text; color: transparent; -webkit-text-fill-color: transparent;">
                         LA CRÈCHE<br>
@@ -49,37 +49,53 @@
                     <div class="mb-8">
                         <p class="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-violet">La crèche d'ilarraza</p>
                         <h2 id="form-title" class="font-display text-2xl font-semibold tracking-[-0.06em] sm:text-3xl">
-                            {{ $isRegister ? 'Crear una cuenta' : 'Iniciar sesión' }}
+                            {{ $isAccessRequest ? 'Solicitar ingreso' : 'Iniciar sesión' }}
                         </h2>
                         <p class="mt-3 text-sm leading-6 text-muted">
-                            {{ $isRegister ? 'Completa tus datos para crear tu perfil de la escuela.' : 'Ingresa tus datos para continuar tu camino.' }}
+                            {{ $isAccessRequest ? 'Déjanos tus datos y el personal revisará tu solicitud.' : 'Ingresa tus datos para continuar tu camino.' }}
                         </p>
                     </div>
 
                     <nav class="mb-7 grid grid-cols-2 rounded-xl bg-paper p-1" aria-label="Acceso">
                         <a href="{{ route('login') }}" @class([
                             'rounded-lg px-3 py-2.5 text-center text-sm font-semibold transition-colors',
-                            'bg-white text-ink shadow-sm' => ! $isRegister,
-                            'text-muted hover:text-ink' => $isRegister,
-                        ]) @if(! $isRegister) aria-current="page" @endif>
+                            'bg-white text-ink shadow-sm' => ! $isAccessRequest,
+                            'text-muted hover:text-ink' => $isAccessRequest,
+                        ]) @if(! $isAccessRequest) aria-current="page" @endif>
                             Iniciar sesión
                         </a>
-                        <a href="{{ route('register') }}" @class([
+                        <a href="{{ route('access.request') }}" @class([
                             'rounded-lg px-3 py-2.5 text-center text-sm font-semibold transition-colors',
-                            'bg-white text-ink shadow-sm' => $isRegister,
-                            'text-muted hover:text-ink' => ! $isRegister,
-                        ]) @if($isRegister) aria-current="page" @endif>
-                            Crear cuenta
+                            'bg-white text-ink shadow-sm' => $isAccessRequest,
+                            'text-muted hover:text-ink' => ! $isAccessRequest,
+                        ]) @if($isAccessRequest) aria-current="page" @endif>
+                            Solicitar ingreso
                         </a>
                     </nav>
 
-                    <form action="{{ $isRegister ? route('register') : route('login') }}" method="POST" data-auth-form>
+                    <form action="{{ $isAccessRequest ? route('access.request') : route('login') }}" method="POST" data-auth-form data-auth-mode="{{ $isAccessRequest ? 'request' : 'login' }}">
                         @csrf
 
-                        @if($isRegister)
+                        @if($isAccessRequest)
+                            <div class="mb-5 grid gap-5 sm:grid-cols-2">
+                                <div>
+                                    <label for="first_name" class="mb-2 block text-sm font-semibold">Nombre</label>
+                                    <input id="first_name" name="first_name" type="text" autocomplete="given-name" required minlength="2" maxlength="80" placeholder="Tu nombre" class="w-full rounded-xl border border-ink/15 bg-white px-4 py-3 text-sm outline-none transition placeholder:text-muted/65 focus:border-violet focus:ring-4 focus:ring-violet/10">
+                                </div>
+                                <div>
+                                    <label for="last_name" class="mb-2 block text-sm font-semibold">Apellido</label>
+                                    <input id="last_name" name="last_name" type="text" autocomplete="family-name" required minlength="2" maxlength="80" placeholder="Tu apellido" class="w-full rounded-xl border border-ink/15 bg-white px-4 py-3 text-sm outline-none transition placeholder:text-muted/65 focus:border-violet focus:ring-4 focus:ring-violet/10">
+                                </div>
+                            </div>
+
                             <div class="mb-5">
-                                <label for="name" class="mb-2 block text-sm font-semibold">Nombre completo</label>
-                                <input id="name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="80" placeholder="Tu nombre" class="w-full rounded-xl border border-ink/15 bg-white px-4 py-3 text-sm outline-none transition placeholder:text-muted/65 focus:border-violet focus:ring-4 focus:ring-violet/10">
+                                <label for="cedula" class="mb-2 block text-sm font-semibold">Cédula</label>
+                                <input id="cedula" name="cedula" type="text" inputmode="numeric" required maxlength="20" placeholder="00.000.000" class="w-full rounded-xl border border-ink/15 bg-white px-4 py-3 text-sm outline-none transition placeholder:text-muted/65 focus:border-violet focus:ring-4 focus:ring-violet/10">
+                            </div>
+
+                            <div class="mb-5">
+                                <label for="phone" class="mb-2 block text-sm font-semibold">Teléfono</label>
+                                <input id="phone" name="phone" type="tel" autocomplete="tel" required maxlength="25" placeholder="+58 412 000 0000" class="w-full rounded-xl border border-ink/15 bg-white px-4 py-3 text-sm outline-none transition placeholder:text-muted/65 focus:border-violet focus:ring-4 focus:ring-violet/10">
                             </div>
                         @endif
 
@@ -88,34 +104,24 @@
                             <input id="email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="nombre@ejemplo.com" class="w-full rounded-xl border border-ink/15 bg-white px-4 py-3 text-sm outline-none transition placeholder:text-muted/65 focus:border-violet focus:ring-4 focus:ring-violet/10">
                         </div>
 
-                        <div class="mb-5">
-                            <label for="cedula" class="mb-2 block text-sm font-semibold">Cedula</label>
-                            <input id="cedula" name="cedula" type="text" autocomplete="cedula" required maxlength="10" placeholder="00.000.000" class="w-full rounded-xl border border-ink/15 bg-white px-4 py-3 text-sm outline-none transition placeholder:text-muted/65 focus:border-violet focus:ring-4 focus:ring-violet/10">
-                        </div>
-
-                        <div @class(['mb-5' => $isRegister, 'mb-7' => ! $isRegister])>
-                            <label for="password" class="mb-2 block text-sm font-semibold">Contraseña</label>
-                            <input id="password" name="password" type="password" autocomplete="{{ $isRegister ? 'new-password' : 'current-password' }}" required minlength="8" maxlength="64" @if($isRegister) data-password @endif placeholder="{{ $isRegister ? 'Al menos 8 caracteres' : 'Tu contraseña' }}" class="w-full rounded-xl border border-ink/15 bg-white px-4 py-3 text-sm outline-none transition placeholder:text-muted/65 focus:border-violet focus:ring-4 focus:ring-violet/10">
-                        </div>
-
-                        @if($isRegister)
+                        @unless($isAccessRequest)
                             <div class="mb-7">
-                                <label for="password-confirmation" class="mb-2 block text-sm font-semibold">Confirmar contraseña</label>
-                                <input id="password-confirmation" name="password_confirmation" type="password" autocomplete="new-password" required minlength="8" maxlength="64" data-password-confirmation placeholder="Repite tu contraseña" class="w-full rounded-xl border border-ink/15 bg-white px-4 py-3 text-sm outline-none transition placeholder:text-muted/65 focus:border-violet focus:ring-4 focus:ring-violet/10">
+                                <label for="password" class="mb-2 block text-sm font-semibold">Contraseña</label>
+                                <input id="password" name="password" type="password" autocomplete="current-password" required minlength="8" maxlength="64" placeholder="Tu contraseña" class="w-full rounded-xl border border-ink/15 bg-white px-4 py-3 text-sm outline-none transition placeholder:text-muted/65 focus:border-violet focus:ring-4 focus:ring-violet/10">
                             </div>
-                        @endif
+                        @endunless
 
                         <button type="submit" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-violet px-5 py-3.5 text-sm font-bold text-white transition-colors hover:bg-ink focus:outline-none focus:ring-4 focus:ring-violet/20">
-                            {{ $isRegister ? 'Crear cuenta' : 'Entrar a mi cuenta' }}
+                            {{ $isAccessRequest ? 'Enviar solicitud' : 'Entrar a mi cuenta' }}
                             <span aria-hidden="true">↗</span>
                         </button>
                         <p class="mt-4 min-h-5 text-center text-xs text-muted" role="status" aria-live="polite" data-form-status>
-                            Solo validamos los campos; el acceso todavía no está conectado.
+                            {{ $isAccessRequest ? 'La solicitud todavía no se envía al personal.' : 'El acceso todavía no está conectado.' }}
                         </p>
                     </form>
 
                     <p class="mt-5 text-center text-xs leading-5 text-muted">
-                        Esta es una interfaz de demostración. Tus datos no se guardan ni se envían.
+                        {{ $isAccessRequest ? 'Interfaz de demostración: la solicitud no se guarda ni se envía.' : 'Esta es una interfaz de demostración. Tus datos no se guardan ni se envían.' }}
                     </p>
                 </div>
             </section>

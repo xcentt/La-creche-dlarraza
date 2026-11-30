@@ -61,17 +61,6 @@
                         </svg>
                         Préstamos
                     </a>
-                    <a href="{{ route('dashboard.requests') }}" @class([
-                        'inline-flex shrink-0 items-center gap-3 rounded-xl px-3 py-2.5 text-sm',
-                        'bg-lime font-semibold text-ink' => $active === 'requests',
-                        'font-medium text-muted transition-colors hover:bg-paper hover:text-ink' => $active !== 'requests',
-                    ]) @if ($active === 'requests') aria-current="page" @endif>
-                        <svg class="size-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                            <path d="M10 17s-6.5-3.9-6.5-9a3.5 3.5 0 0 1 6.5-1.8A3.5 3.5 0 0 1 16.5 8c0 5.1-6.5 9-6.5 9Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
-                        </svg>
-                        Solicitudes
-                        <span id="sidebar-pending-count" class="ml-auto rounded-full bg-white px-2 py-0.5 text-[10px] font-bold text-ink">6</span>
-                    </a>
                     <a href="{{ route('dashboard.activity') }}" @class([
                         'inline-flex shrink-0 items-center gap-3 rounded-xl px-3 py-2.5 text-sm',
                         'bg-lime font-semibold text-ink' => $active === 'activity',
@@ -81,6 +70,17 @@
                             <path d="M3 15.5V10m4.7 5.5V5m4.6 10.5V8m4.7 7.5V3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
                         </svg>
                         Actividad
+                    </a>
+                    <a href="{{ route('dashboard.requests') }}" @class([
+                        'inline-flex shrink-0 items-center gap-3 rounded-xl px-3 py-2.5 text-sm',
+                        'bg-lime font-semibold text-ink' => $active === 'requests',
+                        'font-medium text-muted transition-colors hover:bg-paper hover:text-ink' => $active !== 'requests',
+                    ]) @if ($active === 'requests') aria-current="page" @endif>
+                        <svg class="size-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                            <path d="M10 17s-6.5-3.9-6.5-9a3.5 3.5 0 0 1 6.5-1.8A3.5 3.5 0 0 1 16.5 8c0 5.1-6.5 9-6.5 9Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+                        </svg>
+                        Solicitudes de ingreso
+                        <span id="sidebar-pending-count" class="ml-auto rounded-full bg-white px-2 py-0.5 text-[10px] font-bold text-ink">3</span>
                     </a>
                 </nav>
             </div>

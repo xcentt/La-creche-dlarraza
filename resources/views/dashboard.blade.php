@@ -29,11 +29,11 @@
                 </article>
                 <article class="rounded-2xl border border-ink/5 bg-white p-4 sm:p-5">
                     <div class="flex items-center justify-between gap-2">
-                        <span class="text-xs font-medium text-muted">Solicitudes pendientes</span>
+                        <span class="text-xs font-medium text-muted">Solicitudes de ingreso pendientes</span>
                         <span class="flex size-8 items-center justify-center rounded-xl bg-[#fff1d9] text-[#b77b17]" aria-hidden="true">◷</span>
                     </div>
-                    <p class="mt-4 font-display text-2xl font-semibold tracking-[-0.06em]">6</p>
-                    <p class="mt-1 text-[10px] text-muted">Requieren revisión del almacén</p>
+                    <p class="mt-4 font-display text-2xl font-semibold tracking-[-0.06em]">3</p>
+                    <p class="mt-1 text-[10px] text-muted">Requieren revisión del personal</p>
                 </article>
                 <article class="rounded-2xl border border-ink/5 bg-white p-4 sm:p-5">
                     <div class="flex items-center justify-between gap-2">

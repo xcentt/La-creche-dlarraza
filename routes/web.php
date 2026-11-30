@@ -9,7 +9,7 @@ Route::view('/nuestra-forma-de-aprender', 'learning')->name('learning');
 Route::view('/contacto', 'contact')->name('contact');
 Route::view('/terminos-y-condiciones', 'terms')->name('terms');
 Route::view('/login', 'auth')->name('login');
-Route::view('/register', 'auth')->name('register');
+Route::view('/solicitar-ingreso', 'auth')->name('access.request');
 Route::view('/dashboard', 'dashboard')->name('dashboard');
 Route::view('/dashboard/inventario', 'dashboard.inventory')->name('dashboard.inventory');
 Route::view('/dashboard/prestamos', 'dashboard.loans')->name('dashboard.loans');

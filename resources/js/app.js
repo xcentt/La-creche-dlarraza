@@ -20,7 +20,9 @@ document.querySelectorAll('[data-auth-form]').forEach((form) => {
         event.preventDefault();
 
         if (status) {
-            status.textContent = 'Validación correcta. El acceso aún no está conectado.';
+            status.textContent = form.dataset.authMode === 'request'
+                ? 'Solicitud preparada. En esta demostración no se envía ni se guarda.'
+                : 'Validación correcta. El acceso aún no está conectado.';
         }
     });
 });
